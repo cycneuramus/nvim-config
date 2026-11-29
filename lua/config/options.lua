@@ -1,3 +1,7 @@
+-- Leader must be set before lazy.nvim loads plugins
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
+
 -- Disable unused built-ins
 vim.g.loaded_python3_provider = 0
 vim.g.loaded_ruby_provider = 0
@@ -23,11 +27,13 @@ vim.o.mouse = "" -- Disable mouse input
 vim.o.confirm = true -- Confirm before exiting modified buffer
 vim.o.virtualedit = "block" -- Allow blockwise cursor past EOL
 vim.o.autowrite = true -- Auto-save on buffer switch
-vim.o.winborder = "single" -- Single-line window border
+vim.o.winborder = "rounded" -- Rounded window border
 vim.o.completeopt = "menu,menuone,popup,fuzzy" -- Completion UI settings
 vim.o.pumheight = 10 -- Max popup menu height
 vim.o.splitright = true -- Vertical splits open to the right
 vim.o.splitbelow = true -- Horizontal splits open below
+vim.o.scrolloff = 8 -- Keep context around cursor
+vim.o.updatetime = 250 -- Faster CursorHold/swap events
 
 -- Indentation (default; can be overridden per ft)
 vim.o.tabstop = 4 -- Width of a tab character

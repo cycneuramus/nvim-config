@@ -2,10 +2,11 @@ local days = function(n)
     return n * 24 * 60 * 60
 end
 
--- Ensure mason bin dir is added to vim path
+-- Ensure mason bin dir is on PATH (mason is lazy-loaded)
 local mason_bin = vim.fn.stdpath("data") .. "/mason/bin"
-if not string.find(vim.env.PATH, mason_bin, 1, true) then
-    vim.env.PATH = vim.env.PATH .. ":" .. mason_bin
+local path = vim.env.PATH or ""
+if not path:find(mason_bin, 1, true) then
+    vim.env.PATH = mason_bin .. ":" .. path
 end
 
 -- Bootstrap lazy.nvim

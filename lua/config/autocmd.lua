@@ -5,7 +5,7 @@ end
 
 autocmd("TextYankPost", {
     callback = function()
-        vim.highlight.on_yank({ higroup = "IncSearch", timeout = 200 })
+        vim.hl.on_yank({ higroup = "IncSearch", timeout = 200 })
     end,
     group = augroup("highlight_yank"),
     desc = "Highlight text on yank",
@@ -79,22 +79,16 @@ autocmd("TextYankPost", {
     desc = "Save yanks to registers 1..9, as with deletes",
 })
 
-autocmd("FileType", {
-    pattern = {
-        "fzf",
-        "help",
-        "lazy",
-        "mason",
-        "nofile",
-        "notify",
-        "terminal",
-        "toggleterm",
-        "trouble",
-        "Trouble",
-    },
-    callback = function()
-        vim.b.miniindentscope_disable = true
+autocmd({ "FileType", "BufWinEnter" }, {
+    callback = function(ev)
+        local bt = vim.bo[ev.buf].buftype
+        if
+            bt ~= ""
+            or vim.tbl_contains({ "fzf", "help", "lazy", "mason", "trouble", "Trouble" }, vim.bo[ev.buf].filetype)
+        then
+            vim.b[ev.buf].miniindentscope_disable = true
+        end
     end,
     group = augroup("indentscope_disable"),
-    desc = "Disable indentscope on certain filetypes",
+    desc = "Disable indentscope in special buffers",
 })

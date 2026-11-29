@@ -60,6 +60,9 @@ return {
         -- Tree-sitter indentation conditional on the existence of an indendation query
         vim.api.nvim_create_autocmd("FileType", {
             callback = function(ev)
+                if vim.api.nvim_buf_line_count(ev.buf) > 10000 then
+                    return
+                end
                 pcall(vim.treesitter.start, ev.buf)
 
                 local ft = vim.bo[ev.buf].filetype
@@ -82,16 +85,7 @@ return {
             end,
         })
     end,
-    cond = function()
-        return vim.api.nvim_buf_line_count(0) < 10000
-    end,
     config = function()
-        require("nvim-treesitter").setup({
-            auto_install = true,
-            ensure_installed = filetypes,
-            highlight = { enable = true },
-            indent = { enable = true },
-            additional_vim_regex_highlighting = false,
-        })
+        require("nvim-treesitter").setup({})
     end,
 }

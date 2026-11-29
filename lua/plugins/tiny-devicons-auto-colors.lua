@@ -11,8 +11,6 @@ local function flatten(palette)
     return colors
 end
 
-local nord_palette = require("nord.colors").palette
-
 return {
     "rachartier/tiny-devicons-auto-colors.nvim",
     dependencies = {
@@ -22,6 +20,7 @@ return {
     enabled = true,
     event = "VeryLazy",
     config = function()
+        local nord_palette = require("nord.colors").palette
         require("tiny-devicons-auto-colors").setup({
             colors = flatten(nord_palette),
             cache = {

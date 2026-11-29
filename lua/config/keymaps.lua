@@ -1,8 +1,5 @@
 local map = vim.keymap.set
 
--- Leader key
-vim.g.mapleader = vim.keycode("<space>")
-
 -- More intuitive redo
 map("n", "U", "<C-r>", { desc = "Redo" })
 
@@ -86,13 +83,16 @@ end)
 
 -- LSP
 vim.api.nvim_create_autocmd("LspAttach", {
+    group = vim.api.nvim_create_augroup("custom_lsp_keymaps", { clear = true }),
     desc = "LSP actions",
-    callback = function()
-        map("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
-        map("n", "gr", vim.lsp.buf.references, { desc = "Find references" })
-        map("n", "K", vim.lsp.buf.hover, { desc = "Hover documentation" })
-        map("n", "gs", vim.lsp.buf.signature_help, { desc = "Signature help" })
-        map("n", "<leader>cr", vim.lsp.buf.rename, { desc = "Rename symbol" })
-        map("n", "<leader>ca", vim.lsp.buf.code_action, { desc = "Code action" })
+    callback = function(ev)
+        local function bmap(lhs, rhs, desc)
+            map("n", lhs, rhs, { buffer = ev.buf, desc = desc })
+        end
+        bmap("gd", vim.lsp.buf.definition, "Go to definition")
+        bmap("gr", vim.lsp.buf.references, "Find references")
+        bmap("gs", vim.lsp.buf.signature_help, "Signature help")
+        bmap("<leader>cr", vim.lsp.buf.rename, "Rename symbol")
+        bmap("<leader>ca", vim.lsp.buf.code_action, "Code action")
     end,
 })

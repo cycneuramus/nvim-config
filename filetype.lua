@@ -16,7 +16,7 @@ local ansible_patterns = {
 }
 
 for _, dir in ipairs(ansible_dirs) do
-    ansible_patterns[dir .. "/.*%.ya?ml"] = "yaml.ansible"
+    ansible_patterns[".*/" .. dir .. "/.*%.ya?ml"] = "yaml.ansible"
 end
 
 vim.filetype.add({
@@ -28,7 +28,7 @@ vim.filetype.add({
     },
     pattern = vim.tbl_extend("force", {
         ["Caddyfile.*"] = "caddy",
-        [".*.y.?ml.*"] = "yaml",
+        [".*%.ya?ml.*"] = "yaml",
         [".*/waybar/config"] = "jsonc",
         [".*/mako/config"] = "dosini",
         [".*/isyncrc"] = "config",
