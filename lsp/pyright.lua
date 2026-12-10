@@ -1,7 +1,7 @@
 return {
     cmd = { "basedpyright-langserver", "--stdio" },
     filetypes = { "python" },
-    root_markers = { "setup.py", "setup.cfg", "requirements.txt", "pyproject.toml" },
+    root_markers = { "setup.py", "setup.cfg", "requirements.txt", "pyproject.toml", ".git" },
     settings = {
         basedpyright = {
             analysis = {

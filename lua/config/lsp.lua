@@ -22,14 +22,6 @@ vim.lsp.handlers["window/showMessage"] = function(err, params, ctx, config)
     return orig(err, params, ctx, config)
 end
 
-for _, server in pairs(servers) do
-    vim.lsp.enable(server)
-end
-
-vim.lsp.config("*", {
-    capabilities = require("blink.cmp").get_lsp_capabilities(),
-    root_markers = { ".git" },
-    on_attach = function(client, _)
-        client.server_capabilities.semanticTokensProvider = nil
-    end,
-})
+vim.lsp.config("*", { root_markers = { ".git" } })
+vim.lsp.semantic_tokens.enable(false)
+vim.lsp.enable(servers)

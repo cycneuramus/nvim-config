@@ -20,7 +20,7 @@ vim.o.linebreak = true -- Wrap lines at convenient points
 vim.o.cmdheight = 0 -- Hide command bar
 vim.o.laststatus = 3 -- Show one single statusline across all windows
 vim.opt.shortmess:append("sI") -- Skip nvim intro
-vim.opt.diffopt = "internal,filler,closeoff,indent-heuristic,linematch:60,algorithm:histogram"
+vim.opt.diffopt = "internal,filler,closeoff,indent-heuristic,inline:char,linematch:60,algorithm:histogram"
 
 -- UX
 vim.o.mouse = "" -- Disable mouse input

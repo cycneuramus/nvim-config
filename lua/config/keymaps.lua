@@ -11,14 +11,14 @@ map("n", "<leader>q", vim.cmd.quit, { desc = "Quit" })
 -- map("n", "q:", ":q", { desc = "Quit (correct q: typo)" })
 
 -- Remap potentially harmful all-lowercase command
-map("v", "u", "<Nop>", { desc = "Disable lowercase 'u' in visual mode" })
+map("v", "x", "<Nop>", { desc = "Disable lowercase 'u' in visual mode" })
 
 -- Leverage blackhole register
 -- map("n", "x", '"_x', { desc = "Delete character without yanking" })
 map("n", "c", '"_c', { desc = "Change operator without yanking" })
 map("n", "C", '"_C', { desc = "Change to end of line without yanking" })
-map("v", "c", '"_c', { desc = "Change operator without yanking" })
-map("v", "C", '"_C', { desc = "Change to end of line without yanking" })
+map("x", "c", '"_c', { desc = "Change operator without yanking" })
+map("x", "C", '"_C', { desc = "Change to end of line without yanking" })
 
 -- Searching
 map({ "n", "o" }, "-", "/", { silent = false, desc = "Search forward" })
@@ -37,8 +37,8 @@ map("n", "<ESC>", nohEsc, { desc = "Clear search highlight" })
 map({ "n", "v", "i" }, "<C-c>", nohEsc, { desc = "Clear search highlight (C-c)" })
 
 -- Easier square brackets (for e.g. mini.bracketed)
-map({ "n", "o", "v" }, "å", "[", { remap = true, desc = "Left bracket" })
-map({ "n", "o", "v" }, "¨", "]", { remap = true, desc = "Right bracket" })
+map({ "n", "o", "x" }, "å", "[", { remap = true, desc = "Left bracket" })
+map({ "n", "o", "x" }, "¨", "]", { remap = true, desc = "Right bracket" })
 
 -- Since the above remaps mark keybinds, do this instead:
 map("n", "m'", "'", { noremap = true, desc = "Jump to mark '" })

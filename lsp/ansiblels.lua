@@ -2,7 +2,6 @@ return {
     cmd = { "ansible-language-server", "--stdio" },
     filetypes = { "yaml.ansible" },
     root_markers = { "inventory.yml" },
-    single_file_support = true,
     settings = {
         ansible = {
             ansible = { useFullyQualifiedCollectionNames = false },

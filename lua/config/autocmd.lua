@@ -54,14 +54,17 @@ autocmd("BufReadPost", {
 -- Shift numbered registers up (1 becomes 2, etc.)
 local function yank_shift()
     for i = 9, 1, -1 do
-        vim.fn.setreg(tostring(i), vim.fn.getreg(tostring(i - 1)))
+        local info = vim.fn.getreginfo(tostring(i - 1))
+        info.isunnamed = nil -- don't repoint the unnamed register
+        vim.fn.setreg(tostring(i), info)
     end
 end
 
 autocmd("TextYankPost", {
     callback = function()
         local event = vim.v.event
-        if event.operator == "y" then
+        -- only plain yanks (y, yy, Y), not "ay, "+y, etc.
+        if event.operator == "y" and event.regname == "" then
             yank_shift()
         end
     end,
