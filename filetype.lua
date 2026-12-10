@@ -8,15 +8,14 @@ local ansible_dirs = {
     "tasks",
     "molecule",
 }
-
+local ansible_ft = { "yaml.ansible", { priority = 10 } }
 local ansible_patterns = {
-    -- YAML files in paths containing "ansible" as a directory name
-    ["/[^/]*ansible[^/]*/.*%.ya?ml"] = "yaml.ansible",
-    ["/playbook.*%.ya?ml"] = "yaml.ansible",
+    [".*/[^/]*ansible[^/]*/.*%.ya?ml"] = ansible_ft,
+    [".*/playbook.*%.ya?ml"] = ansible_ft,
 }
 
 for _, dir in ipairs(ansible_dirs) do
-    ansible_patterns[".*/" .. dir .. "/.*%.ya?ml"] = "yaml.ansible"
+    ansible_patterns[".*/" .. dir .. "/.*%.ya?ml"] = ansible_ft
 end
 
 vim.filetype.add({
@@ -35,6 +34,6 @@ vim.filetype.add({
         [".*/dunstrc"] = "dosini",
         [".*/kitty/.+%.conf"] = "kitty",
         ["%.env%.[%w_.-]+"] = "dotenv",
-        ["docker%-compose%.y.?ml"] = "yaml.docker-compose",
+        ["docker%-compose%.y.?ml"] = { "yaml.docker-compose", { priority = 20 } },
     }, ansible_patterns),
 })
