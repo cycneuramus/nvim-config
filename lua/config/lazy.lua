@@ -65,7 +65,6 @@ require("lazy").setup({
                 "gzip",
                 "man",
                 "matchit",
-                "netrwPlugin",
                 "rplugin",
                 "spellfile",
                 "tarPlugin",

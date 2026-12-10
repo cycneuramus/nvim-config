@@ -33,16 +33,6 @@ autocmd("VimResized", {
     desc = "Resize splits on window resize",
 })
 
-autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
-    callback = function()
-        if vim.o.buftype ~= "nofile" then
-            vim.cmd("checktime")
-        end
-    end,
-    group = augroup("checktime"),
-    desc = "Check if we need to reload the file on change",
-})
-
 autocmd("BufReadPost", {
     callback = function(event)
         local exclude = { "gitcommit" }
